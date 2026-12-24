@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MRI Workspace — Cortex AI</title>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/workspace.css">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <div id="app-shell"></div>
+  <main class="main workspace-main">
+    <div class="workspace-grid">
+      <aside class="card image-input-panel">
+        <div class="panel-head">
+          <div>
+            <small class="panel-kicker">INPUT</small>
+            <h2>Select MRI</h2>
+          </div>
+          <button class="icon-btn" id="dataset-refresh" title="Refresh approved dataset"><i data-lucide="refresh-cw"></i></button>
+        </div>
+
+        <div class="source-tabs segmented" role="tablist">
+          <button class="mode-btn active" data-source="browse" role="tab">Dataset</button>
+          <button class="mode-btn" data-source="upload" role="tab">Upload</button>
+        </div>
+
+        <div id="browse-panel">
+          <label class="search-field">
+            <i data-lucide="search"></i>
+            <input id="image-search" type="search" placeholder="Search image ID" aria-label="Search approved dataset">
+          </label>
+          <select id="class-filter" class="select" aria-label="Filter dataset class">
+            <option value="">All classes</option>
+            <option value="glioma">Glioma</option>
+            <option value="meningioma">Meningioma</option>
+            <option value="pituitary">Pituitary</option>
+            <option value="notumor">No tumor</option>
+          </select>
+          <div id="image-list" class="image-list" aria-live="polite">
+            <div class="empty-state">Loading approved images...</div>
+          </div>
+        </div>
+
+        <div id="upload-panel" hidden>
+          <label id="upload-drop" class="upload-drop" for="mri-upload">
+            <i data-lucide="upload-cloud"></i>
+            <strong>Drop MRI images here</strong>
+            <small>JPG, PNG, BMP or TIFF · max 100</small>
+          </label>
+          <input id="mri-upload" type="file" accept=".jpg,.jpeg,.png,.bmp,.tif,.tiff,image/*" multiple hidden>
+          <div id="upload-selection" class="upload-selection">No images selected</div>
+        </div>
+
+        <div class="input-footer">
+          <div id="selection-count" class="selection-count">0 images selected</div>
+          <button class="btn primary full" id="analyze-mri" disabled>
+            <i data-lucide="sparkles"></i>
+            Analyze MRI
+          </button>
+        </div>
+      </aside>
+
+      <section class="card image-viewer-panel">
+        <div class="viewer-toolbar">
+          <div class="segmented" aria-label="Image view mode">
+            <button class="mode-btn active" data-mode="original">Original</button>
+            <button class="mode-btn" data-mode="heatmap" disabled>AI Heatmap</button>
+            <button class="mode-btn" data-mode="side-by-side" disabled>Compare</button>
+          </div>
+          <div class="viewer-actions">
+            <button class="icon-btn" id="zoom-out" title="Zoom out"><i data-lucide="zoom-out"></i></button>
+            <button class="icon-btn" id="zoom-in" title="Zoom in"><i data-lucide="zoom-in"></i></button>
+            <button class="icon-btn" id="fullscreen-view" title="Fullscreen"><i data-lucide="maximize"></i></button>
+            <button class="icon-btn" id="reset-view" title="Reset viewer"><i data-lucide="rotate-ccw"></i></button>
+          </div>
+        </div>
+
+        <div id="image-stage" class="image-stage">
+          <div id="viewer-placeholder" class="empty-state">
+            <i data-lucide="scan-line"></i>
+            <span>Select or upload an MRI image</span>
+          </div>
+          <div id="side-by-side-view" class="side-by-side-view" hidden>
+            <figure><span>Original MRI</span><img id="side-original" alt="Original MRI"></figure>
+            <figure><span>AI Heatmap</span><img id="side-heatmap" alt="Grad-CAM heatmap"></figure>
+          </div>
+          <img id="mri-image" alt="Selected brain MRI">
+        </div>
+
+        <div class="viewer-controls">
+          <label>Brightness <input id="brightness" type="range" min="50" max="150" value="100"></label>
+          <label>Contrast <input id="contrast" type="range" min="50" max="150" value="100"></label>
+        </div>
+
+        <div id="slice-nav" class="slice-nav" hidden>
+          <button class="btn ghost" id="prev-image"><i data-lucide="chevron-left"></i>Previous</button>
+          <span id="slice-counter"></span>
+          <button class="btn ghost" id="next-image">Next<i data-lucide="chevron-right"></i></button>
+        </div>
+      </section>
+
+      <aside class="card analysis-panel">
+        <div class="panel-head">
+          <div>
+            <small class="panel-kicker">RESULTS</small>
+            <h2>AI findings</h2>
+          </div>
+          <span id="finding-status" class="status-pill">Pending</span>
+        </div>
+
+        <div id="finding-content" class="finding-content">
+          <div class="empty-state">
+            <i data-lucide="brain"></i>
+            <span>Analysis results will appear here</span>
+          </div>
+        </div>
+
+        <div class="finding-actions">
+          <button class="btn secondary" id="open-review" disabled><i data-lucide="stethoscope"></i>Review Findings</button>
+          <button class="btn ghost" id="download-current-pdf" disabled><i data-lucide="download"></i>Download PDF</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <div id="review-modal" class="review-modal" hidden role="dialog" aria-modal="true" aria-labelledby="review-modal-title">
+    <div class="review-modal-backdrop" data-close-review></div>
+    <section class="review-modal-card">
+      <header><div><small>HUMAN VERIFICATION</small><h2 id="review-modal-title">Review Findings</h2></div><button class="icon-btn" id="close-review" aria-label="Close review"><i data-lucide="x"></i></button></header>
+      <div class="review-modal-body">
+        <label>Specialist review status
+          <select id="human-review-status-select" class="select">
+            <option value="pending">Pending review</option>
+            <option value="accept">Agree with AI finding</option>
+            <option value="reject">Disagree with AI finding</option>
+            <option value="needs_review">Needs further review</option>
+          </select>
+        </label>
+        <div id="disagreement-fields" hidden>
+          <label>Rejection reason<textarea id="rejection-reason" placeholder="Why does the finding appear incorrect?"></textarea></label>
+          <label>Corrected classification
+            <select id="corrected-class" class="select">
+              <option value="">No correction</option>
+              <option value="glioma">Glioma</option>
+              <option value="meningioma">Meningioma</option>
+              <option value="pituitary">Pituitary</option>
+              <option value="notumor">No tumor</option>
+            </select>
+          </label>
+        </div>
+        <label>Reviewer notes<textarea id="reviewer-notes" placeholder="Optional qualified human observations"></textarea></label>
+      </div>
+      <footer><button class="btn ghost" id="cancel-review">Cancel</button><button class="btn secondary" id="save-review" disabled><i data-lucide="save"></i>Save Review</button></footer>
+    </section>
+  </div>
+  <script src="/js/api.js?v=summary-eval-5"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/workspace.js?v=summary-eval-5"></script>
+</body>
+</html>

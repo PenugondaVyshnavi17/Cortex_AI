@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Evaluation — Cortex AI</title><link rel="stylesheet" href="/css/global.css?v=summary-eval-5"><script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script></head>
+<body>
+  <div id="app-shell"></div><main class="main">
+    <div class="page-heading"><div><div class="eyebrow">MODEL ANALYSIS</div><h1>Evaluation Lab</h1></div><span class="status-pill" id="eval-status">Pending</span></div>
+    <div id="evaluation-empty" class="card empty-state">Evaluation Pending: train and evaluate the model on held-out data.</div>
+    <div id="evaluation-content" hidden>
+      <div class="stats-grid" id="metric-cards"></div><div class="dashboard-grid"><article class="card panel"><div class="panel-head"><h2>Confusion matrix</h2></div><canvas id="confusionChart"></canvas></article><article class="card panel"><div class="panel-head"><h2>Training and validation loss</h2></div><canvas id="lossChart"></canvas></article></div>
+    </div>
+    <article class="card evaluation-panel">
+      <div class="panel-head"><h2>AI summary evaluation</h2><span class="status-pill">Summary quality only</span></div>
+      <div class="evaluation-body">
+        <div class="analysis-picker">
+          <label for="analysis-search">Find a completed analysis</label>
+          <input id="analysis-search" class="search-field" type="search" placeholder="Search image, prediction, or filename">
+          <label for="analysis-select">Your analyses</label>
+          <select id="analysis-select" class="select" disabled>
+            <option value="">Loading completed analyses…</option>
+          </select>
+        </div>
+        <div id="analysis-empty" class="empty-state compact-empty">Select a completed analysis to review its summary.</div>
+        <section id="analysis-details" class="analysis-details" hidden>
+          <div class="analysis-overview">
+            <img id="analysis-thumbnail" alt="Selected MRI thumbnail">
+            <div class="analysis-facts">
+              <strong id="analysis-filename"></strong>
+              <div><span>Model prediction</span><b id="analysis-prediction"></b></div>
+              <div><span>Model score</span><b id="analysis-score"></b></div>
+              <div><span>Abnormality flag</span><b id="analysis-flag"></b></div>
+              <small id="analysis-model"></small>
+            </div>
+          </div>
+          <div class="analysis-summary">
+            <div class="summary-title"><span>Original AI-generated summary</span><small id="summary-source"></small></div>
+            <p id="analysis-summary"></p>
+          </div>
+          <details class="evidence-details">
+            <summary>Structured model evidence</summary>
+            <pre id="analysis-evidence"></pre>
+          </details>
+          <p id="model-disclosure" class="model-disclosure"></p>
+          <div class="judge-actions">
+            <button class="btn primary" id="run-llm-judge" disabled>Evaluate AI Summary</button>
+            <span id="judge-loading" role="status" hidden>Evaluating summary quality…</span>
+          </div>
+          <div id="judge-results" class="judge-results" role="status">No LLM evaluation yet.</div>
+          <button class="btn ghost retry-button" id="retry-llm-judge" hidden>Retry evaluation</button>
+          <section id="human-scoring" class="human-scoring">
+            <div class="section-title"><h3>Human evaluation</h3><span>Score each criterion from 0 to 5</span></div>
+            <div class="human-criteria">
+              <label>Factual accuracy<select id="human-factual" required><option value="">Select (0–5)</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+              <label>Completeness<select id="human-completeness" required><option value="">Select (0–5)</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+              <label>Absence of hallucinations<select id="human-hallucinations" required><option value="">Select (0–5)</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+              <label>Clarity<select id="human-clarity" required><option value="">Select (0–5)</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+              <label>Responsible medical wording<select id="human-wording" required><option value="">Select (0–5)</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+            </div>
+            <label class="reviewer-comments" for="human-comments">Reviewer comments (optional)<textarea id="human-comments" rows="2" maxlength="2000"></textarea></label>
+            <button class="btn ghost" id="save-human-score" disabled>Save Human Evaluation</button>
+            <p id="human-form-error" class="form-error" role="alert" hidden></p>
+          </section>
+          <section id="judge-comparison" class="judge-comparison" aria-live="polite"></section>
+        </section>
+      </div>
+    </article>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script src="/js/api.js?v=summary-eval-5"></script><script src="/js/app.js"></script><script src="/js/evaluation.js?v=summary-eval-5"></script>
+</body>
+</html>

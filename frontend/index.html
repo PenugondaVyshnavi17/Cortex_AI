@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cortex AI — Intelligence behind every scan</title>
+  <link rel="stylesheet" href="/css/global.css">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+</head>
+<body class="public-body">
+  <div id="app-shell"></div>
+  <main class="public-main">
+    <section class="public-hero" id="home">
+      <div class="public-hero-copy">
+        <div class="hero-kicker"><span></span>Mars Shot X · AI Track</div>
+        <h1>Intelligence behind every <em>scan.</em></h1>
+        <p>Cortex AI is an intelligent brain MRI review assistant that helps specialists identify potential abnormalities, visualize AI findings and generate concise review summaries.</p>
+        <div class="public-hero-actions">
+          <a class="public-btn primary" href="/login.html">Get Started <i data-lucide="arrow-right"></i></a>
+          <a class="public-btn secondary" href="#how-it-works"><i data-lucide="circle-play"></i>How It Works</a>
+        </div>
+        <div class="trust-row"><span><i data-lucide="shield-check"></i>Human-in-the-loop</span><span><i data-lucide="microscope"></i>Research prototype</span></div>
+      </div>
+      <div class="medical-visual" aria-label="Approved MRI dataset image with illustrative interface">
+        <div class="visual-grid"></div>
+        <div class="scan-frame">
+          <div class="scan-toolbar"><span><i data-lucide="brain"></i>Brain MRI review</span><span class="live-badge">Dataset preview</span></div>
+          <img src="/api/dataset/images/glioma/Tr-gl_0010.jpg" alt="Approved brain MRI dataset sample">
+          <div class="scan-overlay"><span class="attention-mark"></span></div>
+          <div class="scan-caption">Illustrative dataset image — not a model result</div>
+        </div>
+        <div class="floating-card finding-card"><small>MODEL STATUS</small><strong id="hero-model-status">Checking checkpoint...</strong><span><i data-lucide="circle-check"></i>Ready for human review</span></div>
+        <div class="floating-card metric-card"><span>Dataset test accuracy</span><strong id="hero-accuracy">—</strong></div>
+      </div>
+    </section>
+
+    <section class="metrics-strip" aria-label="Verified model performance">
+      <article><span>Dataset test accuracy</span><strong id="metric-accuracy">—</strong></article>
+      <article><span>Precision</span><strong id="metric-precision">—</strong></article>
+      <article><span>Recall</span><strong id="metric-recall">—</strong></article>
+      <article><span>F1-score</span><strong id="metric-f1">—</strong></article>
+      <article><span>Test images</span><strong id="metric-images">—</strong></article>
+      <p>Dataset test results only — not clinical diagnostic accuracy.</p>
+    </section>
+
+    <section class="public-section" id="about">
+      <div class="section-heading"><span>ABOUT CORTEX AI</span><h2>Designed to support specialist judgment.</h2></div>
+      <div class="about-layout">
+        <div class="about-copy"><p>Radiologists may need to examine many MRI images manually. Cortex AI helps prioritize images that may require additional specialist attention.</p><p>The application supports radiologists rather than replacing them. Every AI finding is presented as evidence to review, not as an autonomous diagnosis.</p></div>
+        <div class="responsible-card"><i data-lucide="shield-alert"></i><div><strong>Qualified human verification required</strong><p>Research prototype · Not clinically validated</p></div></div>
+      </div>
+    </section>
+
+    <section class="public-section" id="features">
+      <div class="section-heading centered"><span>CAPABILITIES</span><h2>From image to informed review.</h2></div>
+      <div class="feature-grid">
+        <article><div class="feature-icon"><i data-lucide="scan-search"></i></div><h3>Intelligent MRI Analysis</h3><p>Analyze approved brain MRI images using the trained deep learning model.</p></article>
+        <article><div class="feature-icon"><i data-lucide="brain"></i></div><h3>Brain Tumor Classification</h3><p>Predict one of four supported dataset categories with probability details.</p></article>
+        <article><div class="feature-icon"><i data-lucide="scan-eye"></i></div><h3>Explainable AI</h3><p>Display Grad-CAM visualizations showing regions influencing the prediction.</p></article>
+        <article><div class="feature-icon"><i data-lucide="sparkles"></i></div><h3>AI-Generated Summaries</h3><p>Generate concise, cautious summaries with Groq when configured.</p></article>
+        <article><div class="feature-icon"><i data-lucide="user-check"></i></div><h3>Human Verification</h3><p>Allow qualified reviewers to accept, reject or request further review.</p></article>
+        <article><div class="feature-icon"><i data-lucide="file-down"></i></div><h3>Report Generation</h3><p>Create downloadable PDF reports with findings and human review context.</p></article>
+      </div>
+    </section>
+
+    <section class="public-section workflow-section" id="how-it-works">
+      <div class="section-heading centered"><span>HOW IT WORKS</span><h2>A clear, review-led workflow.</h2></div>
+      <div class="workflow">
+        <article><b>01</b><div><i data-lucide="images"></i><h3>Select or upload MRI</h3><p>Browse approved samples or add your own image.</p></div></article>
+        <article><b>02</b><div><i data-lucide="cpu"></i><h3>AI analyzes the image</h3><p>The trained model produces category probabilities.</p></div></article>
+        <article><b>03</b><div><i data-lucide="crosshair"></i><h3>View findings and heatmap</h3><p>Inspect the prediction and attention visualization.</p></div></article>
+        <article><b>04</b><div><i data-lucide="clipboard-check"></i><h3>Review and download</h3><p>Record human judgment and generate a PDF report.</p></div></article>
+      </div>
+    </section>
+
+    <section class="public-section categories-section">
+      <div class="section-heading"><span>SUPPORTED CATEGORIES</span><h2>Four dataset classes.</h2></div>
+      <div class="category-grid">
+        <article><img src="/api/dataset/images/glioma/Tr-gl_0010.jpg" alt="Glioma dataset sample"><h3>Glioma</h3><p>A category of glial brain tumors represented in the dataset.</p></article>
+        <article><img src="/api/dataset/images/meningioma/Tr-me_0010.jpg" alt="Meningioma dataset sample"><h3>Meningioma</h3><p>A tumor category represented in the dataset.</p></article>
+        <article><img src="/api/dataset/images/pituitary/Tr-pi_0010.jpg" alt="Pituitary tumor dataset sample"><h3>Pituitary tumor</h3><p>A pituitary-region tumor category represented in the dataset.</p></article>
+        <article><img src="/api/dataset/images/notumor/Tr-no_0010.jpg" alt="No tumor dataset sample"><h3>No tumor</h3><p>A no-tumor dataset category. This does not establish that a patient is completely healthy.</p></article>
+      </div>
+    </section>
+
+    <section class="public-section responsibility-section">
+      <div class="responsibility-panel">
+        <div><span>RESPONSIBLE AI</span><h2>Evidence, context and human oversight.</h2></div>
+        <ul>
+          <li>Predictions require qualified human verification.</li>
+          <li>This application is a research prototype.</li>
+          <li>Model scores do not guarantee diagnostic correctness.</li>
+          <li>Dataset evaluation does not establish clinical validation.</li>
+          <li>No patient-level split could be verified because identifiers remain unavailable.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <h2>Experience intelligent MRI review.</h2>
+      <a class="public-btn primary" id="launch-cortex" href="/login.html">Launch Cortex AI <i data-lucide="arrow-right"></i></a>
+    </section>
+  </main>
+  <footer class="public-footer"><a class="public-brand" href="/"><strong>Cortex AI</strong></a><div><a href="#about">About</a><a href="#features">Features</a><a href="#how-it-works">How It Works</a><a href="/login.html">Sign In</a></div><p>Research prototype disclaimer · Mars Shot X Hackathon</p></footer>
+  <script src="/js/api.js"></script><script src="/js/app.js"></script>
+  <script>
+  (async () => {
+    try {
+      const [metrics, status] = await Promise.all([
+        CortexApi.get("/api/evaluation/metrics"),
+        CortexApi.get("/api/model/status")
+      ]);
+      if (metrics.status === "available") {
+        const pct = value => `${(value * 100).toFixed(2)}%`;
+        document.getElementById("metric-accuracy").textContent = pct(metrics.accuracy);
+        document.getElementById("metric-precision").textContent = pct(metrics.precision);
+        document.getElementById("metric-recall").textContent = pct(metrics.recall);
+        document.getElementById("metric-f1").textContent = pct(metrics.f1);
+        document.getElementById("metric-images").textContent = metrics.test_images;
+        document.getElementById("hero-accuracy").textContent = pct(metrics.accuracy);
+      }
+      document.getElementById("hero-model-status").textContent = status.available ? "Trained checkpoint ready" : "Checkpoint unavailable";
+    } catch (_) {
+      document.getElementById("hero-model-status").textContent = "Backend unavailable";
+    }
+  })();
+  </script>
+</body>
+</html>

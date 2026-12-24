@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sign In — Cortex AI</title>
+  <link rel="stylesheet" href="/css/global.css">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+</head>
+<body class="public-body">
+  <div id="app-shell"></div>
+  <main class="auth-main">
+    <section class="auth-side">
+      <div class="hero-kicker" style="color:#75c4cb">MARS SHOT X · AI TRACK</div>
+      <h1>Intelligence behind every scan.</h1>
+      <p>Secure access to the Cortex AI MRI review workspace, human verification and responsible report workflow.</p>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-card">
+        <h2 id="auth-title">Welcome back</h2>
+        <p id="auth-subtitle">Sign in to continue to your review workspace.</p>
+        <div class="auth-tabs" role="tablist">
+          <button id="show-login" class="active" type="button">Sign In</button>
+          <button id="show-register" type="button">Create Account</button>
+        </div>
+        <form class="auth-form" id="auth-form">
+          <label id="name-field" hidden>Full name
+            <input id="auth-name" type="text" autocomplete="name" maxlength="100" placeholder="Dr. Alex Morgan">
+          </label>
+          <label>Email address
+            <input id="auth-email" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com">
+          </label>
+          <label>Password
+            <input id="auth-password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="Enter your password">
+          </label>
+          <div id="auth-error" class="auth-error" role="alert"></div>
+          <button id="auth-submit" type="submit">Sign In</button>
+        </form>
+        <p class="auth-disclaimer">Cortex AI is a research prototype. Access to the application does not establish clinical validation.</p>
+      </div>
+    </section>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+  (function () {
+    let mode = "login";
+    const form = document.getElementById("auth-form");
+    const title = document.getElementById("auth-title");
+    const subtitle = document.getElementById("auth-subtitle");
+    const nameField = document.getElementById("name-field");
+    const password = document.getElementById("auth-password");
+    const submit = document.getElementById("auth-submit");
+    const error = document.getElementById("auth-error");
+    document.getElementById("show-login").addEventListener("click", () => setMode("login"));
+    document.getElementById("show-register").addEventListener("click", () => setMode("register"));
+    function setMode(next) {
+      mode = next;
+      document.getElementById("show-login").classList.toggle("active", next === "login");
+      document.getElementById("show-register").classList.toggle("active", next === "register");
+      nameField.hidden = next !== "register";
+      title.textContent = next === "login" ? "Welcome back" : "Create your account";
+      subtitle.textContent = next === "login" ? "Sign in to continue to your review workspace." : "Register to access the Cortex AI workspace.";
+      password.autocomplete = next === "login" ? "current-password" : "new-password";
+      submit.textContent = next === "login" ? "Sign In" : "Create Account";
+      error.textContent = "";
+    }
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      error.textContent = "";
+      submit.disabled = true;
+      submit.textContent = mode === "login" ? "Signing in..." : "Creating account...";
+      try {
+        const body = {
+          email: document.getElementById("auth-email").value.trim(),
+          password: password.value
+        };
+        if (mode === "register") body.name = document.getElementById("auth-name").value.trim();
+        await CortexApi.post(`/api/auth/${mode}`, body);
+        location.href = "/workspace.html";
+      } catch (err) {
+        error.textContent = err.message;
+      } finally {
+        submit.disabled = false;
+        submit.textContent = mode === "login" ? "Sign In" : "Create Account";
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

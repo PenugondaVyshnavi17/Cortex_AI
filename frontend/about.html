@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>About & Safety — Cortex AI</title><link rel="stylesheet" href="/css/global.css"><script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script></head>
+<body>
+  <div id="app-shell"></div><main class="main about-main">
+    <div class="page-heading"><div><div class="eyebrow">ABOUT THE PROJECT</div><h1>Research with responsible oversight</h1></div></div>
+    <div class="about-grid">
+      <article class="card prose"><h2>Objective</h2><p>Cortex AI is an intelligent review assistant for brain MRI research. It supports slice selection, model-assisted findings and human-verified reporting; it does not provide autonomous diagnosis.</p><h2>Dataset</h2><p>The official approved repository contains Training folders for glioma, meningioma, no-tumor and pituitary classes. It exposes 5,712 JPG files, without patient identifiers or masks in the inspected repository.</p></article>
+      <article class="card prose"><h2>Model architecture</h2><p>The baseline is ResNet18 transfer learning. Training uses deduplicated, stratified image-level splits because no patient identifiers or official split were provided.</p><h2>Safety</h2><p>All findings require qualified human review. Grad-CAM indicates model attention, not a confirmed lesion boundary. API responses never expose Groq credentials.</p></article>
+    </div>
+    <div class="disclaimer"><i data-lucide="triangle-alert"></i><span>Cortex AI is a research prototype for the Mars Shot X Hackathon. It is not clinically validated and must not be used for autonomous medical diagnosis. All AI findings require qualified human review.</span></div>
+  </main>
+  <script src="/js/api.js"></script><script src="/js/app.js"></script>
+</body>
+</html>
